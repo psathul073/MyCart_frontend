@@ -116,7 +116,12 @@ const Profile = () => {
             {/*Image upload */}
             <div className="relative p-0.5 rounded-full border border-gray-400/20">
               <img
-                src={avatarURL ? avatarURL : userData.url || "/profile.webp"}
+                src={
+                  avatarURL
+                    ? avatarURL
+                    : userData.url.replace(/^http:\/\//i, "https://") ||
+                      "/profile.webp"
+                }
                 alt="avatar"
                 className="w-20 h-20 rounded-full"
               />

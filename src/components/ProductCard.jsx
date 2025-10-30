@@ -47,7 +47,7 @@ const item = {
           </button>
         </div>
         <img
-          src={product.images[0]?.url}
+          src={product.images[0]?.url?.replace(/^http:\/\//i, "https://")}
           alt={product.name?.substring(0, 15)}
           loading="lazy"
           className=" pixelated w-[200px] h-[200px] object-center object-contain mix-blend-multiply  rounded-md"

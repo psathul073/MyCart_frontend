@@ -66,7 +66,10 @@ const OrdersPage = () => {
                 {/* Image */}
                 <div className=" h-22 w-22 shrink-0 p-2 rounded-br-lg rounded-tl-lg outline-6 outline-white inset-shadow-2xs">
                   <img
-                    src={order.image || "/no-image.png"}
+                    src={
+                      order.image?.replace(/^http:\/\//i, "https://") ||
+                      "/no-image.png"
+                    }
                     alt="product img"
                     loading="lazy"
                     className=" w-full h-full rounded-br-md rounded-tl-md object-contain mix-blend-multiply "

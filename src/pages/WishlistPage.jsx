@@ -63,7 +63,10 @@ const WishlistPage = () => {
               >
                 <div className="relative bg-gray-200 p-2 rounded-3xl">
                   <img
-                    src={p.product.images[0]?.url}
+                    src={p.product.images[0]?.url?.replace(
+                      /^http:\/\//i,
+                      "https://"
+                    )}
                     alt={p.product.name?.substring(0, 10)}
                     loading="lazy"
                     className=" h-[200px] w-[200px] object-center object-contain mix-blend-multiply "

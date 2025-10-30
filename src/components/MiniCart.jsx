@@ -67,7 +67,10 @@ const MiniCart = ({ isOpen, onClose, cartBtnRef }) => {
                 onClick={() => navigate(`/product/${product._id}`)}
               >
                 <img
-                  src={product.images[0]?.url}
+                  src={product.images[0]?.url?.replace(
+                    /^http:\/\//i,
+                    "https://"
+                  )}
                   alt="product image"
                   width={50}
                   height={50}

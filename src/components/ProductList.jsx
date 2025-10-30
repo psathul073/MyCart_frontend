@@ -37,11 +37,11 @@ const ProductList = ({ title, products = null, newProduct }) => {
           className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 max-sm:gap-5"
         >
           {products
-            ? products.items.map((p) => (
+            ? products.items?.map((p) => (
                 <ProductCard key={p._id} product={p} newProduct={newProduct} />
               ))
-            : productData.items.length > 0 &&
-              productData.items.map((p) => (
+            : productData.items?.length > 0 &&
+              productData.items?.map((p) => (
                 <ProductCard key={p._id} product={p} newProduct={newProduct} />
               ))}
         </Motion.div>

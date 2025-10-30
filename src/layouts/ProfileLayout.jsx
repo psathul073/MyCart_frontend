@@ -39,7 +39,10 @@ const ProfileLayout = () => {
         >
           <div className=" relative w-full min-w-72 flex flex-row items-center gap-3 p-4 rounded-md shadow bg-white ">
             <img
-              src={data?.user?.avatar?.url || "/profile.webp"}
+              src={
+                data?.user?.avatar?.url?.replace(/^http:\/\//i, "https://") ||
+                "/profile.webp"
+              }
               alt="avatar"
               className=" w-16 h-16 rounded-full p-0.5 inset-ring-1 inset-shadow-2xs inset-ring-gray-500/50"
             />
@@ -76,19 +79,28 @@ const ProfileLayout = () => {
             <ul className="flex flex-col text-sm text-gray-600 border-b border-gray-400/45 pb-4">
               <li
                 className=" pl-13 py-3 hover:bg-blue-400/10 hover:text-blue-400 transition-colors duration-200 cursor-pointer"
-                onClick={() => {Navigate("/user"); setOpenSidebar(false)}}
+                onClick={() => {
+                  Navigate("/user");
+                  setOpenSidebar(false);
+                }}
               >
                 Profile Information
               </li>
               <li
                 className=" pl-13 py-3 hover:bg-blue-400/10 hover:text-blue-400 transition-colors duration-200 cursor-pointer"
-                onClick={() => {Navigate("address"); setOpenSidebar(false);}}
+                onClick={() => {
+                  Navigate("address");
+                  setOpenSidebar(false);
+                }}
               >
                 Manage Addresses
               </li>
               <li
                 className=" pl-13 py-3 hover:bg-blue-400/10 hover:text-blue-400 transition-colors duration-200 cursor-pointer"
-                onClick={() => {Navigate("account"); setOpenSidebar(false);}}
+                onClick={() => {
+                  Navigate("account");
+                  setOpenSidebar(false);
+                }}
               >
                 Manage Account
               </li>
@@ -100,19 +112,28 @@ const ProfileLayout = () => {
             <ul className="flex flex-col text-sm text-gray-600 border-b border-gray-400/45 pb-4">
               <li
                 className=" pl-13 py-3 hover:bg-blue-400/10 hover:text-blue-400 transition-colors duration-200 cursor-pointer"
-                onClick={() => {Navigate("orders"); setOpenSidebar(false);}}
+                onClick={() => {
+                  Navigate("orders");
+                  setOpenSidebar(false);
+                }}
               >
                 My Orders
               </li>
               <li
                 className=" pl-13 py-3 hover:bg-blue-400/10 hover:text-blue-400 transition-colors duration-200 cursor-pointer"
-                onClick={() => {Navigate("reviews"); setOpenSidebar(false);}}
+                onClick={() => {
+                  Navigate("reviews");
+                  setOpenSidebar(false);
+                }}
               >
                 My Reviews & Ratings
               </li>
               <li
                 className=" pl-13 py-3 hover:bg-blue-400/10 hover:text-blue-400 transition-colors duration-200 cursor-pointer"
-                onClick={() => {Navigate("wishlist"); setOpenSidebar(false);}}
+                onClick={() => {
+                  Navigate("wishlist");
+                  setOpenSidebar(false);
+                }}
               >
                 My Wishlist
               </li>

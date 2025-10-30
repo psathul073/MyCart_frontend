@@ -31,7 +31,7 @@ const HeroBanner = () => {
             <SwiperSlide id={banner._id || idx}>
               <div className="relative max-sm:aspect-[3/2] aspect-[12/2] rounded-2xl m-2 overflow-hidden">
                 <img
-                  src={banner.banner?.url}
+                  src={banner.banner?.url?.replace(/^http:\/\//i, "https://")}
                   alt={banner.title}
                   className="absolute inset-0 w-full h-full object-cover object-center"
                   loading="eager" // load hero image early...

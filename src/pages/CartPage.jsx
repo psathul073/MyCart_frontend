@@ -38,7 +38,10 @@ const CartPage = () => {
                   >
                     <img
                       className="w-full h-full object-center object-contain"
-                      src={product.images[0]?.url}
+                      src={product.images[0]?.url?.replace(
+                        /^http:\/\//i,
+                        "https://"
+                      )}
                       alt="product image"
                       loading="lazy"
                     />
@@ -46,7 +49,8 @@ const CartPage = () => {
 
                   <div className=" w-full flex flex-col gap-2.5 ">
                     <p>
-                      {product.name?.substring(0, 20)}... (<span className="px-1 text-orange-400 font-medium ">
+                      {product.name?.substring(0, 20)}... (
+                      <span className="px-1 text-orange-400 font-medium ">
                         {toRupee(product.price)} × {quantity}
                       </span>
                       )
