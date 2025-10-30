@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FaNoteSticky, FaStar, FaCircleDot } from "react-icons/fa6";
 import { useAuth } from "../contexts/AuthContext";
 import { useFetchUserOrders } from "../Hooks/useUser";
+import { useNavigate } from "react-router";
 import { useEffect } from "react";
 import toRupee from "../utils/formatToRupee";
 import ProductRating from "../components/ProductRating";
@@ -33,9 +34,10 @@ const OrdersPage = () => {
   const [orders, setOrders] = useState([]);
   const { accessToken } = useAuth();
   const limit = 3; // item per page.
-
   const { data, isLoading } = useFetchUserOrders(page, limit, accessToken);
+  const Navigate = useNavigate();
 
+  
   useEffect(() => {
     if (data?.items) {
       setOrders(data.items);
@@ -61,6 +63,7 @@ const OrdersPage = () => {
               <Motion.li
                 variants={item}
                 key={order.order_id || idx}
+                onClick={() => Navigate(`/product/${order.product_id}`)}
                 className=" w-full flex flex-row max-sm:flex-col gap-3 rounded-2xl bg-[#f4f4f8] overflow-hidden"
               >
                 {/* Image */}
@@ -101,12 +104,13 @@ const OrdersPage = () => {
                     {/* Actions */}
                     <button
                       className=" w-fit inline-flex items-center gap-2 text-sm px-2 py-1 rounded-full text-blue-500 bg-blue-500/10 hover:bg-blue-500/20 cursor-pointer"
-                      onClick={() =>
+                      onClick={(e) =>{
+                        e.stopPropagation();
                         setShowReviewModel({
                           close: false,
                           id: order.product_id,
                         })
-                      }
+                      }}
                     >
                       <FaStar size={18} /> Rate & Review
                     </button>

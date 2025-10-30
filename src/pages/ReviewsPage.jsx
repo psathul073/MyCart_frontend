@@ -2,6 +2,7 @@ import { FaStar } from "react-icons/fa";
 import { TbUserCheck, TbCalendarClock } from "react-icons/tb";
 import { AiFillDelete, AiFillEdit } from "react-icons/ai";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router";
 import {
   useDeleteUserProductReview,
   useFetchUserReviews,
@@ -20,7 +21,6 @@ const container = {
   },
 };
 
-
 const ReviewsPage = () => {
   const [showReviewModel, setShowReviewModel] = useState({
     close: true,
@@ -31,6 +31,7 @@ const ReviewsPage = () => {
   const { accessToken } = useAuth();
   const limit = 3; // item per page.
   const { showToast } = useToast();
+  const Navigate = useNavigate();
 
   const { data, isLoading } = useFetchUserReviews(page, limit, accessToken);
   const { mutateAsync: deleteReview, isPending } = useDeleteUserProductReview();
@@ -41,27 +42,27 @@ const ReviewsPage = () => {
       { accessToken, productId },
       {
         onSuccess: () => {
-             showToast({
-               message: "Review is deleted.",
-               type: "success",
-               duration: 3000,
-               closable: true,
-               progress: true,
-               pauseOnHover: true,
-               pauseOnFocusLoss: true,
-             });
+          showToast({
+            message: "Review is deleted.",
+            type: "success",
+            duration: 3000,
+            closable: true,
+            progress: true,
+            pauseOnHover: true,
+            pauseOnFocusLoss: true,
+          });
         },
         onError: () => {
-             showToast({
-               message: "Error to deleted.",
-               type: "error",
-               duration: 3000,
-               closable: true,
-               progress: true,
-               pauseOnHover: true,
-               pauseOnFocusLoss: true,
-             });
-        }
+          showToast({
+            message: "Error to deleted.",
+            type: "error",
+            duration: 3000,
+            closable: true,
+            progress: true,
+            pauseOnHover: true,
+            pauseOnFocusLoss: true,
+          });
+        },
       }
     );
   };
@@ -96,6 +97,7 @@ const ReviewsPage = () => {
                   transition: { duration: 0.6, ease: "easeIn" },
                 }}
                 key={item.product._id || idx}
+                onClick={() => Navigate(`/product/${item.product._id}`)}
                 className=" w-full flex flex-row max-sm:flex-col gap-3 rounded-2xl bg-[#f4f4f8] "
               >
                 {/* Image */}
@@ -107,7 +109,7 @@ const ReviewsPage = () => {
                     }
                     alt="product img"
                     loading="lazy"
-                    className=" h-full w-full rounded-br-md rounded-tl-md object-contain "
+                    className=" h-full w-full rounded-br-md rounded-tl-md object-contain mix-blend-multiply "
                   />
                 </div>
                 {/* Details */}
@@ -133,19 +135,23 @@ const ReviewsPage = () => {
                     <div className="flex gap-4 text-gray-500/50 transition-colors duration-300">
                       <button
                         className=" hover:text-green-500 cursor-pointer"
-                        onClick={() =>
+                        onClick={(e) => {
+                          e.stopPropagation();
                           setShowReviewModel({
                             close: false,
                             id: item.product._id,
-                          })
-                        }
+                          });
+                        }}
                       >
                         <AiFillEdit size={24} />
                       </button>
                       <button
                         disabled={isPending}
                         className=" hover:text-red-500 cursor-pointer"
-                        onClick={() => handleReviewDelete(item.product._id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleReviewDelete(item.product._id);
+                        }}
                       >
                         <AiFillDelete size={24} />
                       </button>
