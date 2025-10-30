@@ -33,8 +33,8 @@ const ProductList = ({ title, products = null, newProduct }) => {
           variants={container}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-10 max-sm:gap-5"
+          viewport={{ once: true, amount: 0.1 }}
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-10 max-sm:gap-5"
         >
           {products
             ? products.items?.map((p) => (
