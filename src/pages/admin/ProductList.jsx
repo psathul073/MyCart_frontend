@@ -264,7 +264,12 @@ const ProductList = () => {
                   </td>
                   <td>
                     <img
-                      src={product.images[0]?.url || "/no-image.png"}
+                      src={
+                        product.images[0]?.url
+                          ?.replace(/^http:\/\//i, "https://")
+                          ?.replace("/upload/", "/upload/f_auto,q_auto/") ||
+                        "/no-image.png"
+                      }
                       alt={product.productName}
                       className="w-12 h-12 object-center object-scale-down mx-auto"
                     />

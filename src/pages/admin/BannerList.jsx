@@ -131,7 +131,12 @@ const BannerList = () => {
                   </td>
                   <td>
                     <img
-                      src={bannerList?.banner?.url || "/no-image.png"}
+                      src={
+                        bannerList?.banner?.url
+                          ?.replace(/^http:\/\//i, "https://")
+                          ?.replace("/upload/", "/upload/f_auto,q_auto/") ||
+                        "/no-image.png"
+                      }
                       alt={bannerList?.title}
                       className="w-25 h-12 object-center object-scale-down mx-auto"
                     />
