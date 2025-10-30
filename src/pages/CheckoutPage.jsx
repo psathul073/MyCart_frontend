@@ -37,6 +37,17 @@ const CheckoutPage = () => {
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
 
+    if (disabled) {
+       showToast({
+         message: "Please login your account.",
+         type: "warning",
+         duration: 2000,
+         closable: true,
+         progress: true,
+       });
+       return;
+    }
+
     // collect shipping information.
     const formData = new FormData(e.target);
     const shippingData = {
@@ -310,7 +321,7 @@ const CheckoutPage = () => {
         </div>
 
         <button
-          disabled={disabled || isLoading || isPending || isSubmitting}
+          disabled={isLoading || isPending || isSubmitting}
           type="submit"
           className="bg-green-600 disabled:bg-neutral-400/50 text-white px-6 py-3 rounded-lg w-full flex items-center justify-center gap-2 font-semibold hover:bg-green-700 transition cursor-pointer"
         >

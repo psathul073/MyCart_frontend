@@ -6,11 +6,11 @@ import { BiSort } from "react-icons/bi";
 import Navbar from "../components/Navbar";
 import { useFetchInfiniteProducts } from "../Hooks/useProducts";
 import { useAuth } from "../contexts/AuthContext";
-import ProductList from "../components/ProductList";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { useDebounce } from "../Hooks/useDebounce";
 import { CgSpinner, CgClose } from "react-icons/cg";
+const ProductList = lazy(() => import("../components/ProductList"));
 
 const ProductsPage = () => {
   const { cat: category, tag, sorted } = useParams();
@@ -58,7 +58,7 @@ const ProductsPage = () => {
   useEffect(() => {
     if (category) setFilters((prev) => ({ ...prev, category: [category] }));
     if (tag) setFilters((prev) => ({ ...prev, tags: [tag] }));
-    if (sorted) setSort( decodeURIComponent(sorted));
+    if (sorted) setSort(decodeURIComponent(sorted));
   }, [category, tag, sorted]);
 
   return (
@@ -115,7 +115,9 @@ const ProductsPage = () => {
 
             {/* Product lists */}
             {data.pages.map((page, idx) => (
-              <ProductList products={page} key={idx} />
+              <Suspense fallback={<p>loading...</p>}>
+                <ProductList products={page} key={idx} />
+              </Suspense>
             ))}
 
             <div

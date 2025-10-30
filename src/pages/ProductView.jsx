@@ -7,13 +7,13 @@ import { LuMailQuestion } from "react-icons/lu";
 import { FaStar } from "react-icons/fa";
 import { RiStickyNoteAddLine, RiSecurePaymentFill } from "react-icons/ri";
 import { TbUserCheck, TbCalendarClock } from "react-icons/tb";
-import ProductGallery from "../components/ProductGallery";
 import Navbar from "../components/Navbar";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState , lazy, Suspense} from "react";
 import ProductRating from "../components/ProductRating";
 import { useAuth } from "../contexts/AuthContext";
 import ProductCard from "../components/ProductCard";
 import { motion as Motion } from "motion/react";
+const ProductGallery = lazy(() => import("../components/ProductGallery"));
 
 const container = {
   hidden: {},
@@ -86,7 +86,10 @@ const ProductDetail = () => {
         <div className=" grid xl:grid-cols-2 gap-3 max-sm:gap-0 mb-8">
           {/* Product Images */}
           <div className=" w-full h-fit flex flex-col items-center gap-3 bg-green-3000 ">
-            {gallery}
+            <Suspense fallback={<p>Loading...</p>}>
+              {gallery}
+            </Suspense>
+            
             {/* Product actions */}
             <div className=" bg-white max-sm:fixed bottom-0 left-0 w-full flex justify-center gap-6 p-3 ">
               <button

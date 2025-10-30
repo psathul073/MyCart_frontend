@@ -29,7 +29,13 @@ export default function ProductGallery({ images = [], product }) {
         {images.map((img, i) => (
           <SwiperSlide key={i}>
             <img
-              src={img.url?.replace(/^http:\/\//i, 'https://') || img.thumb || img.src}
+              src={
+                img.url
+                  ?.replace(/^http:\/\//i, "https://")
+                  ?.replace("/upload/", "/upload/f_auto,q_auto/") ||
+                img.thumb ||
+                img.src
+              }
               alt={`Product ${i + 1}`}
               loading="lazy"
               className="w-full h-80 md:h-96 p-6 object-contain mix-blend-multiply transition-transform duration-300 hover:scale-105 cursor-zoom-in"
@@ -50,7 +56,13 @@ export default function ProductGallery({ images = [], product }) {
         {images.map((img, i) => (
           <SwiperSlide key={i}>
             <img
-              src={img.url?.replace(/^http:\/\//i, 'https://') || img.thumb || img.src}
+              src={
+                img.url
+                  ?.replace(/^http:\/\//i, "https://")
+                  ?.replace("/upload/", "/upload/f_auto,q_auto/") ||
+                img.thumb ||
+                img.src
+              }
               alt={`Thumbnail ${i + 1}`}
               loading="lazy"
               className="w-20 max-sm:hidden h-20 m-2 p-2 object-scale-down mix-blend-multiply rounded-lg cursor-pointer border border-gray-600/15 hover:border-blue-600"

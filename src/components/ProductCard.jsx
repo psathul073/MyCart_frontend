@@ -47,10 +47,13 @@ const item = {
           </button>
         </div>
         <img
-          src={product.images[0]?.url?.replace(/^http:\/\//i, "https://")}
+          src={product.images[0]?.url?.replace(/^http:\/\//i, "https://")?.replace("/upload/", "/upload/f_auto,q_auto/")}
           alt={product.name?.substring(0, 15)}
           loading="lazy"
-          className=" pixelated w-[200px] h-[200px] object-center object-contain mix-blend-multiply  rounded-md"
+          fetchPriority="auto"
+          width={200}
+          height={100}
+          className=" pixelated w-[200px] h-[200px] object-scale-down mix-blend-multiply  rounded-md"
         />
         {/* Rating and review count */}
         <div className=" absolute bottom-3 left-3 flex flex-row text-sm p-0.5 bg-white rounded-md shadow-2xs">
@@ -64,7 +67,7 @@ const item = {
         </div>
       </div>
 
-      <h3 className="max-sm:text-sm text-base font-medium font-poppins text-gray-800 mx-3 my-2 ">
+      <h3 className="text-xs max-sm:text-sm md:text-base font-medium font-poppins text-gray-800 mx-3 my-2 ">
         {product.name?.substring(0, 23)}...
       </h3>
       <p className="text-[#878787] max-sm:text-xs text-xs mx-3 my-2">
